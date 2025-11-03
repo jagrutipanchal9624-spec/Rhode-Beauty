@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart - Rhode Beauty</title>
+    <link rel="stylesheet" href="mycart.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<link rel="icon" type="image/x-icon" href="https://i.pinimg.com/1200x/ff/e3/be/ffe3beaeed189e4e720777dfa02653aa.jpg">
+<body>
+<!-- Navbar -->
+    <nav class="navbar">
+    <div class="navbar-logo">
+        <a href="#home">
+            <img src="https://asset.brandfetch.io/idnz427V07/idMSXjYOhC.png?updated=1703439076935" alt="Rhode Logo">
+        </a>
+    </div>
+         <h1> My Cart </h1> 
+    </nav>
+
+    <main class="cart-container">
+
+        <div class="cart-content">
+            <div class="cart-items">
+                <div class="cart-item" data-id="1" data-price="16.00">
+                    <img src="images/Peptide Lip Tint brown. 2jpg.jpg" alt="Rhode Peptide Lip Treatment" class="product-image">
+                    <div class="product-details">
+                        <h3 class="product-name">Peptide Lip Treatment</h3>
+                        <p class="product-price">$16.00</p>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn minus">-</button>
+                            <span class="quantity-value">1</span>
+                            <button class="quantity-btn plus">+</button>
+                        </div>
+                        <button class="remove-item">Remove</button>
+                    </div>
+                </div>
+
+                <div class="cart-item" data-id="2" data-price="29.00">
+                    <img src="images/Peptide Glazing Fluid 3.jpg" alt="Rhode Peptide Glazing Fluid" class="product-image">
+                    <div class="product-details">
+                        <h3 class="product-name">Peptide Glazing Fluid</h3>
+                        <p class="product-price">$29.00</p>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn minus">-</button>
+                            <span class="quantity-value">1</span>
+                            <button class="quantity-btn plus">+</button>
+                        </div>
+                        <button class="remove-item">Remove</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal-price">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span id="shipping-price">$5.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax</span>
+                    <span id="tax-price">$0.00</span>
+                </div>
+                <hr>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="total-price">$0.00</span>
+                </div>
+
+                <div class="promo-code-container">
+                    <input type="text" id="promo-code" placeholder="Enter Promo Code">
+                    <button id="apply-promo">Apply</button>
+                </div>
+
+                <button class="checkout-btn">Proceed to Checkout</button>
+
+                <p class="security-text">🔒 Secure Checkout</p>
+            </div>
+        </div>
+    </main> 
+    <script src="mycart.js"></script> 
+
+</body>
+</html>

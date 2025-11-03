@@ -1,0 +1,572 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  background-color: #ffffff;
+  line-height: 1.6;
+}
+
+/* ================================
+  NAVBAR
+================================ */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  background-color: #fff;
+  border-bottom: 1px solid #e0e0e0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 80px;
+  font-family: "Montserrat", sans-serif;
+}
+
+.navbar-logo img {
+  height: 25px;
+  transition: transform 0.3s ease;
+}
+.navbar-logo img:hover {
+  transform: scale(1.05);
+}
+
+.navbar-links {
+  display: flex;
+  gap: 40px;
+}
+.navbar-links a {
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+.navbar-links a:hover {
+  color: #888;
+}
+
+.navbar-icons {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+/* icons with images */
+.navbar-icons a img.icon-img {
+  width: 25px; 
+  height: 25px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  margin-top: 10px;
+}
+.navbar-icons a img.icon-img:hover {
+  transform: scale(1.1);
+}
+
+/* Search Bar */
+.navbar-search {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 5px 10px;
+  background-color: #f0f0f0;
+  transition: all 0.3s ease;
+}
+.navbar-search:focus-within {
+  border-color: #000;
+  background-color: #fff;
+}
+.navbar-search input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  width: 120px;
+}
+.navbar-search button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.navbar-search button img {
+  width: 16px;
+  height: 16px;
+}
+
+/* ================================
+  RESPONSIVE
+================================ */
+@media screen and (max-width: 1024px) {
+  .navbar {
+    padding: 10px 30px;
+  }
+  .navbar-links {
+    gap: 25px;
+  }
+  .navbar-icons {
+    gap: 15px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    height: auto;
+  }
+  .navbar-links {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .navbar-search input {
+    width: 100px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .navbar-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .navbar-search input {
+    width: 80px;
+  }
+  .navbar-icons a img.icon-img {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/*================================
+  hero-section
+================================ */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  min-height: 80vh; 
+  padding: 20px;
+  background: url('images/slider images 3 .jpg') no-repeat center center;
+  background-size: cover; /* ensures image fits */
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.2); 
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2; 
+  max-width: 700px;
+  color: #fff;
+  text-align: center; 
+  padding-right: 20px;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  margin-bottom: 25px;
+}
+
+.hero-btn {
+  padding: 14px 35px;
+  background-color: #fff;
+  color: #000;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.hero-btn:hover {
+  background-color: #dddddd;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .hero {
+    justify-content: center;
+    text-align: center;
+  }
+  .hero-content {
+    max-width: 90%;
+  }
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+  .hero-content p {
+    font-size: 1rem;
+  }
+}
+  
+/* ================================
+  Products Section with 8 Cards 
+================================ */
+.products {
+  max-width: 1205px;
+  margin: 40px auto;
+  padding: 40px 10px;
+  font-family: Montserrat;
+}
+
+.products h2 {
+  text-align: center;
+  font-family: "Montserrat", sans-serif;
+  margin-bottom: 60px;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.product-container {
+  display: flex;
+  flex-wrap: wrap; 
+  gap: 40px;
+  justify-content: center;
+}
+
+.product-card {
+  height: 500px;
+  width: 250px;
+  background: #e9e6e6;
+  border-radius: 10px;
+  padding: 20px;
+  flex: 0 0 300px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s;
+  flex-direction: column;
+  justify-content: space-between;
+  object-fit: contain;
+  font-family: Montserrat;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+} 
+
+.product-card:hover {
+  background-color: #f0f0f0;
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.product-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.product-card h3 {
+  margin: 15px 0 0px;
+  font-size: 18px;
+  overflow: hidden;
+}
+
+.badge {
+  display: inline-block;
+  background-color: #555;
+  color: white;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin: 2px;
+  overflow: hidden;
+}
+
+.desc {
+  font-size: 14px;
+  color: #555;
+  margin: 0 10px 5px;
+  display: -webkit-box;
+}
+
+.price-cart {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 15px 15px 15px;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.add-to-cart {
+  background-color: #333;
+  color: #fff;
+  border: none;
+  padding: 5px 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.add-to-cart:hover {
+  background-color: #555;
+}
+
+.how-to-use {
+    background-color: #dfd9d9;
+    padding: 60px 20px;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+}
+
+.how-to-use .container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.how-to-use h2 {
+    color: #333;
+    letter-spacing: 0.5px;
+    font-family: "Montserrat", sans-serif;
+    margin-bottom: 40px;
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.how-to-use .intro {
+    text-align: center;
+    font-size: 20px;
+    color: #555;
+    margin-bottom: 50px;
+    font-family: "Inter", sans-serif;
+}
+
+.how-to-use .cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+.how-to-use .card {
+    background-color: #e0e0e0;
+    border-radius: 16px;
+    overflow: hidden;
+    flex: 1 1 260px;
+    max-width: 280px;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.how-to-use .card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+}
+
+.card-image {
+    width: 100%;
+    position: relative;
+    height: 220px; 
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    transition: transform 0.5s ease;
+}
+
+.card:hover .card-image img {
+    transform: scale(1.1); 
+}
+
+.step-number {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #999;
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-content {
+    padding: 20px;
+    text-align: center;
+    flex-grow: 1;
+}
+
+.card-content h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #333;
+    font-family: "Montserrat", sans-serif;
+}
+
+.card-content p {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.5;
+    font-family: "Montserrat", sans-serif;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .how-to-use .cards {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .how-to-use .cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        max-width: 90%;
+    }
+}
+
+/* ================================
+  FOOTER
+================================ */
+footer {
+  background: #ffffff;
+  color: #333;
+  padding: 50px 20px 20px;
+  border-top: 1px solid #eee;
+  font-family: "Montserrat", sans-serif;
+}
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 60px;
+  max-width: 1100px;
+  margin: auto;
+  padding-top: 50px;
+}
+.footer-brand p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4e4c4c;
+}
+.footer-links h4,
+.footer-newsletter h4 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+.footer-links ul {
+  list-style: none;
+}
+.footer-links ul li {
+  margin: 8px 0;
+}
+.footer-links ul li a {
+  text-decoration: none;
+  color: #444;
+  font-size: 14px;
+  transition: 0.3s;
+  font-weight: bold;
+}
+.footer-links ul li a:hover {
+  color: #000;
+}
+.footer-newsletter form {
+  display: flex;
+  flex-wrap: wrap;
+}
+.footer-newsletter input[type="email"] {
+  padding: 10px;
+  border: 1px solid #ccc;
+  width: 65%;
+  border-radius: 4px 0 0 4px;
+  outline: none;
+  flex-grow: 1;
+}
+.footer-newsletter button {
+  padding: 10px 16px;
+  border: none;
+  background: #333;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 0 4px 4px 0;
+  transition: 0.3s;
+}
+.footer-newsletter button:hover {
+  background: #444;
+}
+.footer-bottom {
+  margin-top: 40px;
+  border-top: 1px solid #eee;
+  padding-top: 15px;
+  text-align: center;
+}
+.social-icons a {
+  margin: 0 8px;
+  font-size: 18px;
+  color: #333;
+  transition: 0.3s;
+}
+.social-icons a:hover {
+  color: #000;
+}
+.footer-bottom p {
+  font-size: 13px;
+  color: #777;
+  margin-top: 10px;
+}
+
+.social-icons a {
+  margin: 0 8px;
+  transition: 0.3s;
+  display: inline-block;
+}
+
+.social-icons a:hover img {
+  opacity: 0.8; 
+}
+
+.social-icons .social-img {
+  width: 24px;   
+  height: 24px;
+}
+
+
